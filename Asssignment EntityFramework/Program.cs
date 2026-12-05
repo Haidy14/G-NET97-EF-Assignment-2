@@ -1,10 +1,16 @@
-﻿namespace Asssignment_EntityFramework
+﻿using Assignment_EntityFramework.DbContext;
+using Microsoft.EntityFrameworkCore;
+
+namespace Assignment_EntityFramework
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            using EventHubDbContext dbContext =
+                new EventHubDbContext();
+
+            await dbContext.Database.MigrateAsync();
         }
     }
 }
